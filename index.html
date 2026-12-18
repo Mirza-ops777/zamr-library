@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zamr Library — Perpustakaan Digital Koleksi, Sastra & Budaya Jepang</title>
-  <meta name="description" content="Perpustakaan digital Zamr Library bertema koleksi literatur klasik, manga, bahasa, dan budaya Jepang. Dilengkapi fitur aksesibilitas disabilitas, navigasi pencarian cerdas, dan Kurator AI interaktif." />
-  <meta name="keywords" content="Zamr Library, perpustakaan digital jepang, sastra jepang, manga, budaya jepang, kanji, wabi-sabi, arsip jejepangan" />
+  <meta name="description" content="Perpustakaan digital Zamr Library bertema koleksi literatur klasik, manga, bahasa, dan budaya Jepang. Dilengkapi membership akun Google untuk peminjaman koleksi, aksesibilitas disabilitas, dan Kurator AI." />
+  <meta name="keywords" content="Zamr Library, perpustakaan digital jepang, sastra jepang, manga, budaya jepang, kanji, pinjam buku digital, membership google" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Zamr Library — Perpustakaan Digital Koleksi & Budaya Jepang" />
-  <meta property="og:description" content="Jelajahi koleksi sastra, manga, folklore, dan ensiklopedia budaya Jepang dengan fitur aksesibilitas lengkap dan asisten Kurator AI." />
+  <meta property="og:description" content="Baca gratis tanpa login atau daftar dengan akun Google untuk meminjam dan mengembalikan koleksi literatur & budaya Jepang." />
   <meta property="og:type" content="website" />
 
-  <!-- Structured Data (Schema.org) untuk Navigasi Mesin Pencari Eksternal -->
+  <!-- Structured Data (Schema.org) untuk Mesin Pencari -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Zamr Library",
     "alternateName": "座無図書館 Zamr Toshokan",
-    "description": "Perpustakaan digital koleksi literatur, manga, bahasa, dan budaya Jepang dengan dukungan aksesibilitas disabilitas dan kurator AI.",
+    "description": "Perpustakaan digital koleksi literatur, manga, bahasa, dan budaya Jepang dengan sistem membership Google, aksesibilitas disabilitas, dan kurator AI.",
     "inLanguage": "id",
     "potentialAction": {
       "@type": "SearchAction",
@@ -27,6 +27,9 @@
     }
   }
   </script>
+
+  <!-- Google Identity Services (aktif otomatis jika GOOGLE_CLIENT_ID diisi) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,7 +41,8 @@
       --ink: #1e1b18; --ink-muted: #554f47; --border: #dfd6c7;
       --accent: #b83b3b; --accent-hover: #962b2b; --accent-soft: rgba(184, 59, 59, 0.11);
       --secondary: #355a4b; --secondary-soft: rgba(53, 90, 75, 0.12);
-      --gold: #9a7026; --focus-ring: #005fcc;
+      --gold: #9a7026; --warn: #b45309; --warn-soft: rgba(180, 83, 9, 0.13);
+      --focus-ring: #005fcc;
       --shadow-sm: 0 2px 10px rgba(30, 27, 24, 0.06);
       --shadow-md: 0 12px 32px rgba(30, 27, 24, 0.1);
       --radius: 14px; --font-scale: 1;
@@ -48,7 +52,8 @@
       --ink: #f0ebe3; --ink-muted: #b5aca0; --border: #36302b;
       --accent: #e56460; --accent-hover: #f27c78; --accent-soft: rgba(229, 100, 96, 0.16);
       --secondary: #75b399; --secondary-soft: rgba(117, 179, 153, 0.16);
-      --gold: #e0b868; --focus-ring: #6bb5ff;
+      --gold: #e0b868; --warn: #f59e0b; --warn-soft: rgba(245, 158, 11, 0.16);
+      --focus-ring: #6bb5ff;
       --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3); --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.45);
     }
     [data-theme="contrast"] {
@@ -56,7 +61,8 @@
       --ink: #ffffff; --ink-muted: #f5f5f5; --border: #ffdd00;
       --accent: #ffdd00; --accent-hover: #ffe94d; --accent-soft: rgba(255, 221, 0, 0.18);
       --secondary: #00f5d4; --secondary-soft: rgba(0, 245, 212, 0.18);
-      --gold: #ffdd00; --focus-ring: #00f5d4;
+      --gold: #ffdd00; --warn: #ff9900; --warn-soft: rgba(255, 153, 0, 0.2);
+      --focus-ring: #00f5d4;
       --shadow-sm: none; --shadow-md: 0 0 0 2px #ffdd00;
     }
     [data-theme="contrast"] .btn-primary, [data-theme="contrast"] .kamon-logo, [data-theme="contrast"] .chat-msg.user { color: #000; font-weight: 700; }
@@ -83,31 +89,41 @@
 
     /* Navbar */
     .navbar { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .navbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 70px; flex-wrap: wrap; padding: 8px 0; }
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 70px; flex-wrap: wrap; padding: 8px 0; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .kamon-logo { width: 42px; height: 42px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 1.1rem; box-shadow: var(--shadow-sm); flex-shrink: 0; }
     .brand-text strong { display: block; font-size: 1.05rem; }
     .brand-text span { display: block; font-size: 0.74rem; color: var(--ink-muted); }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.9rem; font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.88rem; font-weight: 600; }
     .nav-links a { color: var(--ink-muted); padding: 6px 4px; border-radius: 6px; }
     .nav-links a:hover { color: var(--accent); }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elevated); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elevated); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
     .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
     .btn-soft { background: var(--bg-soft); border-color: var(--border); }
     .btn-a11y { background: var(--secondary-soft); border-color: var(--secondary); color: var(--secondary); }
+    .btn-warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
 
-    /* Hero & Search Engine */
+    /* Member Avatar Badge */
+    .member-nav-btn { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; }
+    .avatar-circle { width: 28px; height: 28px; border-radius: 50%; background: var(--secondary); color: #fff; display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; overflow: hidden; flex-shrink: 0; }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Mode Banner */
+    .access-banner { background: var(--bg-soft); border-bottom: 1px solid var(--border); padding: 9px 0; font-size: 0.83rem; }
+    .access-banner-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* Hero & Search */
     .breadcrumb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 14px; }
     .breadcrumb-bar a:hover { color: var(--accent); text-decoration: underline; }
-    .hero { position: relative; padding: 38px 0; border-bottom: 1px solid var(--border); background-image: radial-gradient(circle at 86% 18%, var(--accent-soft), transparent 42%), radial-gradient(circle at 12% 85%, var(--secondary-soft), transparent 40%); }
+    .hero { position: relative; padding: 34px 0 38px; border-bottom: 1px solid var(--border); background-image: radial-gradient(circle at 86% 18%, var(--accent-soft), transparent 42%), radial-gradient(circle at 12% 85%, var(--secondary-soft), transparent 40%); }
     .hero-grid { display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 28px; align-items: start; }
     .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 700; margin-bottom: 12px; }
-    .hero h1 { font-size: clamp(1.85rem, 3.3vw, 2.75rem); line-height: 1.2; margin-bottom: 12px; }
-    .hero-desc { color: var(--ink-muted); font-size: 0.98rem; max-width: 640px; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(1.85rem, 3.3vw, 2.7rem); line-height: 1.2; margin-bottom: 12px; }
+    .hero-desc { color: var(--ink-muted); font-size: 0.97rem; max-width: 640px; margin-bottom: 20px; }
 
     .search-engine-wrap { position: relative; max-width: 680px; margin-bottom: 14px; }
     .search-box { display: flex; align-items: center; flex-wrap: wrap; background: var(--bg-elevated); border: 2px solid var(--border); border-radius: 14px; padding: 6px; box-shadow: var(--shadow-sm); gap: 6px; }
@@ -150,25 +166,28 @@
     .select-control { min-height: 38px; padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elevated); font-size: 0.84rem; cursor: pointer; }
     .fav-toggle.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 22px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
     .book-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .book-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .book-cover { position: relative; height: 170px; overflow: hidden; border-bottom: 1px solid var(--border); cursor: pointer; }
     .book-cover svg { width: 100%; height: 100%; display: block; }
     .cover-overlay-badge { position: absolute; top: 12px; left: 12px; background: rgba(15, 14, 12, 0.78); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .cover-loan-badge { position: absolute; top: 12px; right: 12px; font-size: 0.71rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .cover-loan-badge.avail { background: rgba(53, 90, 75, 0.92); color: #fff; }
+    .cover-loan-badge.borrowed { background: rgba(180, 83, 9, 0.94); color: #fff; }
     .cover-jp-stamp { position: absolute; bottom: 12px; right: 12px; background: rgba(255, 255, 255, 0.94); color: #1e1b18; font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 0.85rem; padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(184, 59, 59, 0.35); }
     .book-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
     .book-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--secondary); font-weight: 700; margin-bottom: 6px; }
     .book-title { font-size: 1.08rem; line-height: 1.35; margin-bottom: 4px; cursor: pointer; }
     .book-title:hover { color: var(--accent); }
     .book-author { font-size: 0.83rem; color: var(--ink-muted); margin-bottom: 10px; }
-    .book-summary { font-size: 0.86rem; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 14px; }
+    .book-summary { font-size: 0.86rem; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 12px; }
     mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inherit; padding: 0 2px; border-radius: 3px; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; margin-bottom: 14px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; margin-bottom: 12px; }
     .tag { font-size: 0.73rem; padding: 3px 8px; border-radius: 6px; background: var(--bg-soft); color: var(--ink-muted); }
-    .book-actions { display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .book-actions .btn { flex: 1; padding: 8px 10px; font-size: 0.82rem; }
-    .btn-icon { flex: 0 0 auto !important; width: 42px; padding: 0 !important; }
+    .book-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .book-actions .btn { flex: 1; padding: 8px 9px; font-size: 0.8rem; min-height: 36px; }
+    .btn-icon { flex: 0 0 auto !important; width: 38px; padding: 0 !important; }
     .btn-icon.saved { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
     /* Ensiklopedia & Tools */
@@ -182,12 +201,30 @@
     .library-tools-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .empty-state { text-align: center; padding: 48px 20px; background: var(--bg-elevated); border: 1px dashed var(--border); border-radius: var(--radius); }
 
-    /* Modals & A11y */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(15, 13, 11, 0.7); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(15, 13, 11, 0.72); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 18px; }
     .modal-backdrop.open { display: flex; }
     .modal-dialog { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-md); }
     .modal-header { position: sticky; top: 0; background: var(--bg-elevated); border-bottom: 1px solid var(--border); padding: 15px 22px; display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 2; }
     .modal-body { padding: 22px; }
+
+    /* Auth Google & Guest Gate */
+    .auth-card-box { text-align: center; }
+    .google-btn { width: 100%; min-height: 46px; background: #ffffff; color: #1f1f1f; border: 1.5px solid #dadce0; font-weight: 700; font-size: 0.94rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: box-shadow 0.2s, background 0.2s; }
+    .google-btn:hover { background: #f8f9fa; box-shadow: var(--shadow-sm); border-color: #c6c9ce; }
+    .divider-or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--ink-muted); font-size: 0.8rem; }
+    .divider-or::before, .divider-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .demo-google-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: left; margin-top: 14px; }
+
+    /* Member Card & Loans */
+    .member-pass-card { background: linear-gradient(135deg, var(--accent), #2a211d); color: #fff; border-radius: 16px; padding: 20px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .member-pass-left { display: flex; align-items: center; gap: 14px; }
+    .member-pass-avatar { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.65); display: grid; place-items: center; font-size: 1.35rem; font-weight: 700; overflow: hidden; flex-shrink: 0; }
+    .member-pass-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .loan-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 20px; }
+    .loan-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+
+    /* A11y & Reader */
     .a11y-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
     .a11y-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
     .a11y-card h3 { font-size: 0.92rem; }
@@ -231,7 +268,7 @@
     .toast { position: fixed; bottom: 84px; left: 22px; z-index: 99; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; box-shadow: var(--shadow-md); opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.25s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
     @media (max-width: 640px) { .a11y-grid, .form-grid { grid-template-columns: 1fr; } .brand-text span { display: none; } }
   </style>
 </head>
@@ -240,6 +277,7 @@
   <div id="srAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="readingGuideBar" class="reading-guide" aria-hidden="true"></div>
 
+  <!-- Navbar -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="#" class="brand" aria-label="Beranda Zamr Library">
@@ -250,30 +288,42 @@
         </div>
       </a>
       <nav class="nav-links" aria-label="Navigasi Utama">
-        <a href="#katalog">Katalog Koleksi</a>
-        <a href="#budaya">Ensiklopedia Budaya</a>
-        <a href="#kelola">Kelola Arsip</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#budaya">Ensiklopedia</a>
+        <a href="#kelola">Arsip</a>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="btn btn-a11y" id="openA11yBtn" aria-label="Buka Panel Aksesibilitas Disabilitas (Pintasan Alt+A)">♿ Aksesibilitas</button>
+        <button type="button" class="btn btn-a11y" id="openA11yBtn" aria-label="Pengaturan Aksesibilitas (Alt+A)">♿ Aksesibilitas</button>
         <button type="button" class="btn btn-soft" id="themeToggleBtn" aria-label="Ganti Tema Tampilan">
           <span id="themeIcon" aria-hidden="true">🌙</span>
           <span id="themeLabel">Yoru</span>
         </button>
-        <button type="button" class="btn btn-primary" id="openAddModalBtn">+ Tambah Koleksi</button>
+        <button type="button" class="btn btn-primary member-nav-btn" id="memberActionBtn">
+          <span id="memberNavContent">👤 Masuk / Daftar</span>
+        </button>
+        <button type="button" class="btn btn-soft" id="openAddModalBtn">+ Koleksi</button>
       </div>
     </div>
   </header>
 
+  <!-- Banner Status Keanggotaan -->
+  <div class="access-banner" role="region" aria-label="Status Keanggotaan">
+    <div class="container access-banner-inner">
+      <span id="membershipBannerText">📖 <strong>Mode Baca Saja:</strong> Anda dapat membaca seluruh koleksi secara gratis. Daftar / Masuk dengan akun Google untuk meminjam koleksi.</span>
+      <button type="button" class="btn btn-soft" id="bannerActionBtn" style="min-height: 32px; padding: 4px 12px; font-size: 0.78rem;">Masuk dengan Google</button>
+    </div>
+  </div>
+
+  <!-- Hero & Mesin Pencari -->
   <section class="hero" aria-labelledby="heroHeading">
     <div class="container">
       <nav class="breadcrumb-bar" id="breadcrumbNav" aria-label="Breadcrumb Navigasi"></nav>
       <div class="hero-grid">
         <div>
-          <div class="hero-badge">🇯🇵 ARSIP DIGITAL INKLUSIF JEJEPANGAN</div>
+          <div class="hero-badge">🇯🇵 ARSIP DIGITAL INKLUSIF &amp; MEMBERSHIP</div>
           <h1 id="heroHeading" class="serif-jp">Menjelajahi Sastra, Tradisi, &amp; Jiwa Budaya Negeri Sakura</h1>
           <p class="hero-desc">
-            <strong>Zamr Library</strong> kini dilengkapi mesin pencari terstruktur, fitur aksesibilitas disabilitas (pembaca suara, kontras tinggi, mode disleksia, navigasi keyboard), serta asisten <strong>Kurator AI</strong>.
+            Nikmati bacaan gratis tanpa login atau daftar menjadi <strong>Member Zamr Library</strong> dengan akun Google untuk meminjam, menyimpan batas waktu, dan mengembalikan koleksi digital.
           </p>
 
           <div class="search-engine-wrap">
@@ -306,7 +356,7 @@
 
           <div class="hero-stats">
             <div class="stat-item"><strong id="totalCountStat">0</strong><span>Total Koleksi</span></div>
-            <div class="stat-item"><strong id="catCountStat">5</strong><span>Bidang Budaya</span></div>
+            <div class="stat-item"><strong id="activeLoansStat">0</strong><span>Sedang Dipinjam</span></div>
             <div class="stat-item"><strong id="favCountStat">0</strong><span>Tersimpan di Rak</span></div>
           </div>
         </div>
@@ -328,13 +378,14 @@
     </div>
   </section>
 
+  <!-- Konten Utama -->
   <main id="main-content" tabindex="-1">
     <section class="section" id="katalog" aria-labelledby="catalogHeading">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 id="catalogHeading" class="section-title serif-jp">Katalog Pustaka &amp; Arsip</h2>
-            <p class="section-sub">Gunakan kategori, filter era, atau asisten Kurator AI untuk menemukan bacaan yang tepat.</p>
+            <h2 id="catalogHeading" class="section-title serif-jp">Katalog Pustaka &amp; Peminjaman</h2>
+            <p class="section-sub">Semua pengunjung bisa membaca gratis. Login dengan akun Google untuk meminjam &amp; mengembalikan koleksi.</p>
           </div>
         </div>
 
@@ -352,6 +403,7 @@
               <option value="early-modern">Modern Awal (1900–1960)</option>
               <option value="contemporary">Kontemporer (&gt; 1960)</option>
             </select>
+            <button type="button" class="btn fav-toggle" id="loanFilterBtn" aria-pressed="false">📥 Dipinjam (<span id="loanBadgeCount">0</span>)</button>
             <button type="button" class="btn fav-toggle" id="favFilterBtn" aria-pressed="false">★ Favorit (<span id="favBadgeCount">0</span>)</button>
             <select class="select-control" id="sortSelect" aria-label="Urutkan hasil koleksi">
               <option value="default">Urutan: Rekomendasi</option>
@@ -367,7 +419,7 @@
         <div class="empty-state" id="emptyState" style="display:none;">
           <div class="serif-jp" style="font-size: 2.3rem; color: var(--accent); margin-bottom: 8px;">空</div>
           <h3>Koleksi tidak ditemukan</h3>
-          <p style="color: var(--ink-muted); margin: 6px 0 16px;">Coba ubah ruang lingkup pencarian, hapus filter era, atau tanyakan langsung pada Kurator AI.</p>
+          <p style="color: var(--ink-muted); margin: 6px 0 16px;">Coba ubah filter atau tanyakan langsung kepada Kitsune Kurator AI.</p>
           <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="resetFiltersBtn">Tampilkan Semua Koleksi</button>
             <button type="button" class="btn btn-soft" id="askAiFromEmptyBtn">💬 Tanya Kurator AI</button>
@@ -406,9 +458,75 @@
   <footer>
     <div class="container">
       <p class="serif-jp" style="font-size: 1.05rem; color: var(--ink); margin-bottom: 6px;">一期一会 — <em>Ichi-go ichi-e</em></p>
-      <p>Zamr Library • Perpustakaan Digital Inklusif Koleksi &amp; Budaya Jepang • Pintasan Keyboard: <code>/</code> Cari • <code>Alt+A</code> Aksesibilitas • <code>Alt+C</code> Kurator AI</p>
+      <p>Zamr Library • Perpustakaan Digital Inklusif &amp; Membership • Pintasan: <code>/</code> Cari • <code>Alt+A</code> Aksesibilitas • <code>Alt+C</code> Kurator AI</p>
     </div>
   </footer>
+
+  <!-- Modal Gerbang Masuk / Daftar Akun Google atau Lanjut Baca -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog" style="max-width: 500px;">
+      <div class="modal-header">
+        <strong id="authModalTitle">🪪 Keanggotaan Zamr Library</strong>
+        <button type="button" class="btn btn-soft" id="closeAuthModalBtn" style="min-height: 34px; padding: 5px 12px;">✕ Tutup</button>
+      </div>
+      <div class="modal-body auth-card-box">
+        <div class="kamon-logo" style="margin: 0 auto 12px; width: 52px; height: 52px; font-size: 1.35rem;" aria-hidden="true">蔵</div>
+        <h2 class="serif-jp" style="font-size: 1.4rem; margin-bottom: 6px;">Masuk atau Daftar Member</h2>
+        <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 18px;">
+          Untuk <strong>meminjam &amp; mengembalikan koleksi</strong>, silakan masuk atau mendaftar dengan akun Google Anda. Atau lanjut tanpa login jika hanya ingin membaca.
+        </p>
+
+        <!-- Wadah Tombol Google Asli (jika GOOGLE_CLIENT_ID terisi) -->
+        <div id="googleRealBtnWrap" style="display:none; justify-content:center; margin-bottom:12px;"></div>
+
+        <!-- Tombol Masuk/Daftar Akun Google -->
+        <button type="button" class="google-btn" id="googleSignInTriggerBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.565-5.17 3.565-8.97z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Masuk / Daftar dengan Akun Google</span>
+        </button>
+
+        <!-- Form Simulasi Akun Google Lokal (muncul bila GOOGLE_CLIENT_ID belum diisi) -->
+        <div class="demo-google-box" id="demoGoogleFormWrap" style="display:none;">
+          <strong style="display:block; font-size:0.84rem; color:var(--accent); margin-bottom:4px;">Mode Demo Akun Google (Lokal)</strong>
+          <p style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:10px;">
+            Google OAuth Client ID belum dikonfigurasi pada kode, jadi Anda bisa mendaftar/masuk menggunakan simulasi akun Google lokal untuk menguji fitur peminjaman.
+          </p>
+          <form id="demoGoogleForm" style="display:flex; flex-direction:column; gap:8px;">
+            <label for="demoGoogleName" class="sr-only">Nama Lengkap Google</label>
+            <input type="text" id="demoGoogleName" required placeholder="Nama Lengkap (misal: Zamr Pratama)" style="padding:9px 11px; border-radius:9px; border:1px solid var(--border); background:var(--bg);" />
+            <label for="demoGoogleEmail" class="sr-only">Alamat Gmail</label>
+            <input type="email" id="demoGoogleEmail" required placeholder="Email Google (misal: zamr@gmail.com)" style="padding:9px 11px; border-radius:9px; border:1px solid var(--border); background:var(--bg);" />
+            <button type="submit" class="btn btn-primary">Konfirmasi Daftar &amp; Masuk Member</button>
+          </form>
+        </div>
+
+        <div class="divider-or">atau</div>
+
+        <button type="button" class="btn btn-soft" id="continueGuestBtn" style="width: 100%; min-height: 44px;">
+          📖 Lanjut Tanpa Login (Hanya untuk Membaca)
+        </button>
+        <p style="font-size: 0.76rem; color: var(--ink-muted); margin-top: 8px;">
+          Mode tanpa login tetap dapat membaca seluruh koleksi, memakai AI Kurator, dan fitur aksesibilitas.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kartu Member & Riwayat Peminjaman -->
+  <div class="modal-backdrop" id="memberModal" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+    <div class="modal-dialog" style="max-width: 720px;">
+      <div class="modal-header">
+        <strong id="memberModalTitle">🪪 Kartu Anggota &amp; Daftar Peminjaman</strong>
+        <button type="button" class="btn btn-soft" id="closeMemberModalBtn" style="min-height: 34px; padding: 5px 12px;">✕ Tutup</button>
+      </div>
+      <div class="modal-body" id="memberModalBody"></div>
+    </div>
+  </div>
 
   <!-- Modal Aksesibilitas -->
   <div class="modal-backdrop" id="a11yModal" role="dialog" aria-modal="true" aria-labelledby="a11yModalTitle">
@@ -544,14 +662,14 @@
     </div>
     <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
     <div class="chat-quick-bar" aria-label="Pertanyaan cepat untuk AI">
+      <button type="button" class="chip-btn chat-quick-btn" data-chat-q="Bagaimana cara meminjam koleksi?">Cara Pinjam</button>
+      <button type="button" class="chip-btn chat-quick-btn" data-chat-q="Koleksi apa yang sedang saya pinjam?">Pinjaman Saya</button>
       <button type="button" class="chip-btn chat-quick-btn" data-chat-q="Rekomendasikan sastra klasik yang mendalam">Sastra klasik</button>
-      <button type="button" class="chip-btn chat-quick-btn" data-chat-q="Cari koleksi samurai atau manga sejarah">Samurai &amp; Manga</button>
       <button type="button" class="chip-btn chat-quick-btn" data-chat-q="Jelaskan arti Wabi-sabi dan Kintsugi">Filosofi Wabi-sabi</button>
-      <button type="button" class="chip-btn chat-quick-btn" data-chat-q="Koleksi tentang belajar Kanji dan Keigo">Belajar Kanji</button>
     </div>
     <form class="chat-input-bar" id="chatForm">
       <label for="chatInput" class="sr-only">Tulis pertanyaan untuk Kurator AI</label>
-      <input type="text" id="chatInput" placeholder="Tanya koleksi, istilah Kanji, atau budaya..." autocomplete="off" />
+      <input type="text" id="chatInput" placeholder="Tanya koleksi, peminjaman, atau budaya..." autocomplete="off" />
       <button type="button" class="btn btn-soft" id="chatVoiceBtn" aria-label="Dikte pertanyaan lewat suara" title="Dikte suara" style="min-height:36px; padding:6px 9px;">🎙️</button>
       <button type="submit" class="btn btn-primary" style="min-height:36px; padding:6px 12px;">Kirim</button>
     </form>
@@ -560,6 +678,15 @@
   <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
   <script>
+    // ==========================================
+    // KONFIGURASI GOOGLE OAUTH (OPSIONAL)
+    // ==========================================
+    // Isi dengan Client ID dari Google Cloud Console agar tombol Google Login memanggil OAuth Google asli.
+    // Jika dikosongkan (""), sistem otomatis menggunakan Mode Demo Akun Google Lokal agar web tetap bisa diuji.
+    const GOOGLE_CLIENT_ID = "";
+    const MAX_ACTIVE_LOANS = 3;
+    const LOAN_DAYS = 7;
+
     const DEFAULT_COLLECTIONS = [
       {
         id: "kokoro-soseki", title: "Kokoro (Hati Nurani)", jpTitle: "こころ", romaji: "Kokoro",
@@ -709,24 +836,39 @@
       ]
     };
 
-    const STORAGE_DATA_KEY = "zamr_library_collections_v2";
-    const STORAGE_FAVS_KEY = "zamr_library_favorites_v2";
-    const STORAGE_A11Y_KEY = "zamr_library_a11y_v2";
+    const STORAGE_DATA_KEY = "zamr_library_collections_v3";
+    const STORAGE_FAVS_KEY = "zamr_library_favorites_v3";
+    const STORAGE_A11Y_KEY = "zamr_library_a11y_v3";
+    const STORAGE_AUTH_KEY = "zamr_library_auth_v3";
+    const STORAGE_LOANS_KEY = "zamr_library_loans_v3";
 
-    let collections = loadCollections();
-    let favorites = loadFavorites();
-    let a11yState = loadA11y();
+    let collections = loadJson(STORAGE_DATA_KEY, structuredClone(DEFAULT_COLLECTIONS));
+    let favorites = loadJson(STORAGE_FAVS_KEY, ["kokoro-soseki", "inei-raisan"]);
+    let a11yState = { ...defaultA11y(), ...loadJson(STORAGE_A11Y_KEY, {}) };
+    let authState = loadJson(STORAGE_AUTH_KEY, { mode: null, user: null });
+    let loansDb = loadJson(STORAGE_LOANS_KEY, {});
+
     let activeCategory = "Semua";
     let activeEra = "all";
     let searchQuery = "";
     let searchScope = "all";
     let showFavsOnly = false;
+    let showLoansOnly = false;
     let sortMode = "default";
     let spotlightIdx = 0;
     let activeCultureTab = Object.keys(CULTURE_ENCYCLOPEDIA)[0];
     let readerFontSize = 16;
     let chatAutoSpeak = false;
     let lastFocusedBeforeModal = null;
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function saveJson(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+    function defaultA11y() { return { theme: "washi", fontScale: 1, dyslexia: false, reduceMotion: false, readingGuide: false, highlightLinks: false, speechRate: 1 }; }
 
     function escapeHtml(str) {
       return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -736,6 +878,9 @@
       const safe = escapeHtml(text), q = query.trim();
       if (!q || q.length < 2) return safe;
       try { return safe.replace(new RegExp(`(${escapeRegex(escapeHtml(q))})`, "gi"), "<mark>$1</mark>"); } catch (e) { return safe; }
+    }
+    function formatDateID(iso) {
+      try { return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return "-"; }
     }
     function announceSR(msg) {
       const el = document.getElementById("srAnnouncer");
@@ -751,24 +896,266 @@
       window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function loadCollections() {
-      try {
-        const raw = localStorage.getItem(STORAGE_DATA_KEY);
-        if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length > 0) return p; }
-      } catch (e) {}
-      return structuredClone(DEFAULT_COLLECTIONS);
+    // ==========================================
+    // GOOGLE AUTH & MEMBERSHIP + PINJAM/KEMBALI
+    // ==========================================
+    function decodeJwtPayload(token) {
+      const base64Url = token.split(".")[1];
+      const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
+      const bytes = Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
     }
-    function saveCollections() { localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(collections)); }
-    function loadFavorites() {
-      try { const raw = localStorage.getItem(STORAGE_FAVS_KEY); return raw ? JSON.parse(raw) : ["kokoro-soseki", "inei-raisan"]; } catch (e) { return []; }
-    }
-    function saveFavorites() { localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(favorites)); }
-    function defaultA11y() { return { theme: "washi", fontScale: 1, dyslexia: false, reduceMotion: false, readingGuide: false, highlightLinks: false, speechRate: 1 }; }
-    function loadA11y() {
-      try { const raw = localStorage.getItem(STORAGE_A11Y_KEY); return raw ? { ...defaultA11y(), ...JSON.parse(raw) } : defaultA11y(); } catch (e) { return defaultA11y(); }
-    }
-    function saveA11y() { localStorage.setItem(STORAGE_A11Y_KEY, JSON.stringify(a11yState)); }
 
+    function getMemberLoansRecord() {
+      if (authState.mode !== "member" || !authState.user?.email) return { active: [], history: [] };
+      const email = authState.user.email.toLowerCase();
+      if (!loansDb[email]) loansDb[email] = { active: [], history: [] };
+      return loansDb[email];
+    }
+
+    function findActiveLoan(collectionId) {
+      const rec = getMemberLoansRecord();
+      return rec.active.find((l) => l.collectionId === collectionId) || null;
+    }
+
+    function completeMemberLogin(profile, providerLabel = "Google") {
+      const safePic = typeof profile.picture === "string" && profile.picture.startsWith("https://") ? profile.picture : "";
+      const email = String(profile.email || "").trim().toLowerCase();
+      const existingMemberId = loansDb[email]?.memberId || ("ZM-" + Math.abs(email.split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString().slice(0, 6).padStart(6, "0"));
+      if (!loansDb[email]) loansDb[email] = { memberId: existingMemberId, joinedAt: new Date().toISOString(), active: [], history: [] };
+      else loansDb[email].memberId = existingMemberId;
+      saveJson(STORAGE_LOANS_KEY, loansDb);
+
+      authState = {
+        mode: "member",
+        user: {
+          name: profile.name || email.split("@")[0],
+          email,
+          picture: safePic,
+          memberId: existingMemberId,
+          provider: providerLabel
+        }
+      };
+      saveJson(STORAGE_AUTH_KEY, authState);
+      closeModal("authModal");
+      updateMembershipUI();
+      renderCatalog();
+      showToast(`Selamat datang, ${authState.user.name}! Member aktif.`);
+    }
+
+    function continueAsGuest() {
+      authState = { mode: "guest", user: null };
+      saveJson(STORAGE_AUTH_KEY, authState);
+      showLoansOnly = false;
+      document.getElementById("loanFilterBtn").classList.remove("active");
+      closeModal("authModal");
+      updateMembershipUI();
+      renderCatalog();
+      showToast("Melanjutkan tanpa login (Mode Baca Saja)");
+    }
+
+    function logoutMember() {
+      try { if (window.google?.accounts?.id) window.google.accounts.id.disableAutoSelect(); } catch (e) {}
+      authState = { mode: "guest", user: null };
+      saveJson(STORAGE_AUTH_KEY, authState);
+      showLoansOnly = false;
+      document.getElementById("loanFilterBtn").classList.remove("active");
+      closeModal("memberModal");
+      updateMembershipUI();
+      renderCatalog();
+      showToast("Anda telah keluar. Beralih ke Mode Baca Saja.");
+    }
+
+    function borrowCollection(collectionId, triggerEl = null) {
+      if (authState.mode !== "member") {
+        openAuthModal(triggerEl);
+        showToast("Silakan masuk / daftar dengan akun Google untuk meminjam koleksi.");
+        return false;
+      }
+      const col = collections.find((c) => c.id === collectionId);
+      if (!col) return false;
+      const rec = getMemberLoansRecord();
+      if (rec.active.some((l) => l.collectionId === collectionId)) {
+        showToast("Koleksi ini sudah berada dalam daftar pinjaman Anda.");
+        return false;
+      }
+      if (rec.active.length >= MAX_ACTIVE_LOANS) {
+        showToast(`Maksimal ${MAX_ACTIVE_LOANS} pinjaman aktif sekaligus. Kembalikan salah satu dulu.`);
+        return false;
+      }
+      const now = new Date();
+      const due = new Date(now.getTime() + LOAN_DAYS * 86400000);
+      rec.active.unshift({
+        collectionId,
+        title: col.title,
+        author: col.author,
+        borrowedAt: now.toISOString(),
+        dueAt: due.toISOString()
+      });
+      saveJson(STORAGE_LOANS_KEY, loansDb);
+      updateMembershipUI();
+      renderCatalog();
+      showToast(`📥 "${col.title}" berhasil dipinjam hingga ${formatDateID(due.toISOString())}`);
+      return true;
+    }
+
+    function returnCollection(collectionId) {
+      if (authState.mode !== "member") return false;
+      const rec = getMemberLoansRecord();
+      const idx = rec.active.findIndex((l) => l.collectionId === collectionId);
+      if (idx === -1) return false;
+      const [loan] = rec.active.splice(idx, 1);
+      rec.history.unshift({ ...loan, returnedAt: new Date().toISOString() });
+      saveJson(STORAGE_LOANS_KEY, loansDb);
+      updateMembershipUI();
+      renderCatalog();
+      showToast(`📤 "${loan.title}" berhasil dikembalikan. Terima kasih!`);
+      return true;
+    }
+
+    function updateMembershipUI() {
+      const navBtn = document.getElementById("memberActionBtn");
+      const navContent = document.getElementById("memberNavContent");
+      const bannerText = document.getElementById("membershipBannerText");
+      const bannerBtn = document.getElementById("bannerActionBtn");
+
+      if (authState.mode === "member" && authState.user) {
+        const rec = getMemberLoansRecord();
+        const initial = escapeHtml(authState.user.name.charAt(0).toUpperCase());
+        const avatarHtml = authState.user.picture
+          ? `<img src="${escapeHtml(authState.user.picture)}" alt="" referrerpolicy="no-referrer" />`
+          : initial;
+        navBtn.classList.remove("btn-primary");
+        navBtn.classList.add("btn-a11y");
+        navContent.innerHTML = `<span class="avatar-circle">${avatarHtml}</span><span>${escapeHtml(authState.user.name.split(" ")[0])} (${rec.active.length}/${MAX_ACTIVE_LOANS})</span>`;
+        bannerText.innerHTML = `🪪 <strong>Member Google Aktif:</strong> ${escapeHtml(authState.user.name)} (${escapeHtml(authState.user.email)}) • ID: <code>${escapeHtml(authState.user.memberId)}</code> • Pinjaman aktif: <strong>${rec.active.length}/${MAX_ACTIVE_LOANS}</strong>`;
+        bannerBtn.textContent = "Lihat Kartu & Pinjaman";
+      } else {
+        navBtn.classList.add("btn-primary");
+        navBtn.classList.remove("btn-a11y");
+        navContent.textContent = "👤 Masuk / Daftar";
+        bannerText.innerHTML = `📖 <strong>Mode Baca Saja (Tanpa Login):</strong> Semua bacaan dapat dibuka gratis. Masuk / Daftar dengan akun Google untuk meminjam &amp; mengembalikan koleksi.`;
+        bannerBtn.textContent = "Daftar / Masuk Google";
+      }
+      updateStats();
+    }
+
+    function openAuthModal(triggerEl = null) {
+      lastFocusedBeforeModal = triggerEl || document.activeElement;
+      const realWrap = document.getElementById("googleRealBtnWrap");
+      const triggerBtn = document.getElementById("googleSignInTriggerBtn");
+      const demoBox = document.getElementById("demoGoogleFormWrap");
+      demoBox.style.display = "none";
+
+      if (GOOGLE_CLIENT_ID && window.google?.accounts?.id) {
+        realWrap.style.display = "flex";
+        triggerBtn.style.display = "none";
+        if (!window.__zamrGoogleInit) {
+          window.google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: (resp) => {
+              try {
+                const payload = decodeJwtPayload(resp.credential);
+                completeMemberLogin({ name: payload.name, email: payload.email, picture: payload.picture }, "Google OAuth");
+              } catch (e) { showToast("Gagal memverifikasi token Google."); }
+            }
+          });
+          window.__zamrGoogleInit = true;
+        }
+        realWrap.innerHTML = "";
+        window.google.accounts.id.renderButton(realWrap, { theme: "outline", size: "large", text: "continue_with", width: 320 });
+      } else {
+        realWrap.style.display = "none";
+        triggerBtn.style.display = "flex";
+      }
+
+      document.getElementById("authModal").classList.add("open");
+      document.getElementById("closeAuthModalBtn").focus();
+    }
+
+    function openMemberModal(triggerEl = null) {
+      if (authState.mode !== "member") { openAuthModal(triggerEl); return; }
+      lastFocusedBeforeModal = triggerEl || document.activeElement;
+      const rec = getMemberLoansRecord();
+      const user = authState.user;
+      const initial = escapeHtml(user.name.charAt(0).toUpperCase());
+      const avatarHtml = user.picture ? `<img src="${escapeHtml(user.picture)}" alt="" referrerpolicy="no-referrer" />` : initial;
+
+      const activeHtml = rec.active.length === 0
+        ? `<p style="color:var(--ink-muted); font-size:0.88rem; margin:8px 0 18px;">Belum ada koleksi yang sedang dipinjam. Anda dapat meminjam hingga ${MAX_ACTIVE_LOANS} koleksi sekaligus dari katalog.</p>`
+        : `<div class="loan-list">${rec.active.map((l) => `
+            <div class="loan-row">
+              <div>
+                <strong>${escapeHtml(l.title)}</strong>
+                <div style="font-size:0.79rem; color:var(--ink-muted);">${escapeHtml(l.author)} • Dipinjam: ${formatDateID(l.borrowedAt)} • Jatuh tempo: <strong>${formatDateID(l.dueAt)}</strong></div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-soft member-open-col" data-col-id="${escapeHtml(l.collectionId)}" style="min-height:34px; padding:5px 10px;">📖 Baca</button>
+                <button type="button" class="btn btn-primary member-return-col" data-col-id="${escapeHtml(l.collectionId)}" style="min-height:34px; padding:5px 10px;">📤 Kembalikan</button>
+              </div>
+            </div>`).join("")}</div>`;
+
+      const historyHtml = rec.history.length === 0
+        ? `<p style="color:var(--ink-muted); font-size:0.85rem;">Belum ada riwayat pengembalian.</p>`
+        : `<div class="loan-list">${rec.history.slice(0, 8).map((h) => `
+            <div class="loan-row" style="opacity:0.88;">
+              <div>
+                <strong>${escapeHtml(h.title)}</strong>
+                <div style="font-size:0.78rem; color:var(--ink-muted);">Pinjam: ${formatDateID(h.borrowedAt)} • Kembali: ${formatDateID(h.returnedAt)}</div>
+              </div>
+              <span class="suggestion-badge" style="background:var(--secondary-soft); color:var(--secondary);">Dikembalikan</span>
+            </div>`).join("")}</div>`;
+
+      document.getElementById("memberModalBody").innerHTML = `
+        <div class="member-pass-card">
+          <div class="member-pass-left">
+            <div class="member-pass-avatar">${avatarHtml}</div>
+            <div>
+              <div style="font-size:0.74rem; opacity:0.85; text-transform:uppercase; letter-spacing:0.06em;">Kartu Anggota Zamr Library</div>
+              <strong style="font-size:1.18rem; display:block;">${escapeHtml(user.name)}</strong>
+              <span style="font-size:0.83rem; opacity:0.9;">${escapeHtml(user.email)} • ${escapeHtml(user.provider)}</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.75rem; opacity:0.85;">ID Member</div>
+            <strong style="font-size:1.05rem; letter-spacing:0.04em;">${escapeHtml(user.memberId)}</strong>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem;">📥 Sedang Dipinjam (${rec.active.length}/${MAX_ACTIVE_LOANS})</h3>
+        ${activeHtml}
+
+        <h3 style="font-size:1rem; margin-top:8px;">🕘 Riwayat Pengembalian</h3>
+        ${historyHtml}
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid var(--border); flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-a11y" id="speakLoansBtn">🔊 Bacakan Status Pinjaman</button>
+          <button type="button" class="btn btn-soft" id="logoutMemberBtn">🚪 Keluar (Beralih ke Mode Baca Saja)</button>
+        </div>
+      `;
+
+      document.getElementById("memberModalBody").querySelectorAll(".member-open-col").forEach((b) => b.addEventListener("click", () => {
+        closeModal("memberModal");
+        openReaderModal(b.dataset.colId, b);
+      }));
+      document.getElementById("memberModalBody").querySelectorAll(".member-return-col").forEach((b) => b.addEventListener("click", () => {
+        returnCollection(b.dataset.colId);
+        openMemberModal(lastFocusedBeforeModal);
+      }));
+      document.getElementById("speakLoansBtn").addEventListener("click", () => {
+        const listText = rec.active.length ? rec.active.map((l) => l.title).join(", ") : "tidak ada koleksi";
+        speakText(`Kartu anggota atas nama ${user.name}. Saat ini Anda meminjam ${rec.active.length} koleksi, yaitu ${listText}.`);
+      });
+      document.getElementById("logoutMemberBtn").addEventListener("click", logoutMember);
+
+      document.getElementById("memberModal").classList.add("open");
+      document.getElementById("closeMemberModalBtn").focus();
+    }
+
+    // ==========================================
+    // AKSESIBILITAS & TTS
+    // ==========================================
     function applyA11y() {
       const root = document.documentElement;
       root.setAttribute("data-theme", a11yState.theme);
@@ -797,7 +1184,7 @@
       syncToggle("readingGuideToggleBtn", a11yState.readingGuide);
       syncToggle("highlightLinksToggleBtn", a11yState.highlightLinks);
       document.getElementById("speechRateSelect").value = String(a11yState.speechRate);
-      saveA11y();
+      saveJson(STORAGE_A11Y_KEY, a11yState);
     }
 
     function speakText(text) {
@@ -809,12 +1196,8 @@
       window.speechSynthesis.speak(utter);
       showToast("🔊 Membacakan teks...");
     }
-    function stopSpeech() {
-      if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); showToast("⏹ Pembaca suara dihentikan"); }
-    }
-    window.addEventListener("mousemove", (e) => {
-      if (a11yState.readingGuide) document.getElementById("readingGuideBar").style.top = e.clientY + "px";
-    });
+    function stopSpeech() { if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); showToast("⏹ Pembaca suara dihentikan"); } }
+    window.addEventListener("mousemove", (e) => { if (a11yState.readingGuide) document.getElementById("readingGuideBar").style.top = e.clientY + "px"; });
 
     function generateCoverSvg(item) {
       const base = item.color || "#b83b3b", motif = item.motif || "torii";
@@ -828,6 +1211,9 @@
       return `<svg viewBox="0 0 320 175" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g-${escapeHtml(item.id)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${escapeHtml(base)}"/><stop offset="100%" stop-color="#1e1b18"/></linearGradient></defs><rect width="320" height="175" fill="url(#g-${escapeHtml(item.id)})"/>${art}</svg>`;
     }
 
+    // ==========================================
+    // PENCARIAN & KATALOG
+    // ==========================================
     function syncUrlParams() {
       try {
         const params = new URLSearchParams();
@@ -876,9 +1262,10 @@
       let list = collections.filter((item) => {
         const matchCat = activeCategory === "Semua" || item.category === activeCategory;
         const matchFav = !showFavsOnly || favorites.includes(item.id);
+        const matchLoan = !showLoansOnly || Boolean(findActiveLoan(item.id));
         const yr = item.year || 0;
         const matchEra = activeEra === "all" || (activeEra === "classic" && yr < 1900) || (activeEra === "early-modern" && yr >= 1900 && yr <= 1960) || (activeEra === "contemporary" && yr > 1960);
-        return matchCat && matchFav && matchEra && matchItemScope(item, q);
+        return matchCat && matchFav && matchLoan && matchEra && matchItemScope(item, q);
       });
       if (sortMode === "title-asc") list.sort((a, b) => a.title.localeCompare(b.title));
       else if (sortMode === "year-desc") list.sort((a, b) => (b.year || 0) - (a.year || 0));
@@ -908,14 +1295,16 @@
         renderCategories();
         renderCatalog();
       }));
-      document.getElementById("catCountStat").textContent = Math.max(cats.length - 1, 1);
     }
 
     function updateStats() {
       document.getElementById("totalCountStat").textContent = collections.length;
       const validFavCount = favorites.filter((id) => collections.some((c) => c.id === id)).length;
+      const activeLoanCount = getMemberLoansRecord().active.length;
       document.getElementById("favCountStat").textContent = validFavCount;
       document.getElementById("favBadgeCount").textContent = validFavCount;
+      document.getElementById("activeLoansStat").textContent = activeLoanCount;
+      document.getElementById("loanBadgeCount").textContent = activeLoanCount;
     }
 
     function renderCatalog() {
@@ -923,7 +1312,7 @@
       updateStats(); updateBreadcrumb(); syncUrlParams();
       const grid = document.getElementById("collectionsGrid"), empty = document.getElementById("emptyState"), items = getFilteredCollections();
       const elapsed = ((performance.now() - t0) / 1000).toFixed(3);
-      const hasActiveFilter = Boolean(searchQuery.trim() || activeCategory !== "Semua" || activeEra !== "all" || showFavsOnly);
+      const hasActiveFilter = Boolean(searchQuery.trim() || activeCategory !== "Semua" || activeEra !== "all" || showFavsOnly || showLoansOnly);
       document.getElementById("quickResetBtn").style.display = hasActiveFilter ? "inline-flex" : "none";
       document.getElementById("searchStatusText").textContent = `Menampilkan ${items.length} dari ${collections.length} koleksi (${elapsed} detik)${searchQuery.trim() ? ` untuk "${searchQuery.trim()}"` : ""}.`;
 
@@ -937,12 +1326,28 @@
       empty.style.display = "none";
       grid.innerHTML = items.map((item) => {
         const isSaved = favorites.includes(item.id);
+        const loan = findActiveLoan(item.id);
         const tagsHtml = (item.tags || []).slice(0, 3).map((t) => `<span class="tag">#${highlightText(t, searchQuery)}</span>`).join("");
+
+        let loanBtnHtml = "";
+        if (authState.mode === "member") {
+          loanBtnHtml = loan
+            ? `<button type="button" class="btn btn-warn" data-return-id="${escapeHtml(item.id)}">📤 Kembalikan</button>`
+            : `<button type="button" class="btn btn-a11y" data-borrow-id="${escapeHtml(item.id)}">📥 Pinjam</button>`;
+        } else {
+          loanBtnHtml = `<button type="button" class="btn btn-soft" data-borrow-id="${escapeHtml(item.id)}" title="Masuk dengan Google untuk meminjam">🔒 Pinjam</button>`;
+        }
+
+        const loanBadge = loan
+          ? `<span class="cover-loan-badge borrowed">Dipinjam • ${formatDateID(loan.dueAt)}</span>`
+          : `<span class="cover-loan-badge avail">Tersedia</span>`;
+
         return `
           <article class="book-card">
             <div class="book-cover" data-open-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="Buka detail ${escapeHtml(item.title)}">
               ${generateCoverSvg(item)}
               <span class="cover-overlay-badge">${escapeHtml(item.format || "Arsip")}</span>
+              ${loanBadge}
               ${item.jpTitle ? `<span class="cover-jp-stamp">${escapeHtml(item.jpTitle)}</span>` : ""}
             </div>
             <div class="book-body">
@@ -952,7 +1357,8 @@
               <p class="book-summary">${highlightText(item.summary, searchQuery)}</p>
               <div class="tag-row">${tagsHtml}</div>
               <div class="book-actions">
-                <button type="button" class="btn btn-primary" data-open-id="${escapeHtml(item.id)}">📖 Baca &amp; Detail</button>
+                <button type="button" class="btn btn-primary" data-open-id="${escapeHtml(item.id)}">📖 Baca</button>
+                ${loanBtnHtml}
                 <button type="button" class="btn btn-icon ${isSaved ? "saved" : ""}" data-fav-id="${escapeHtml(item.id)}" aria-label="${isSaved ? "Hapus dari rak favorit" : "Simpan ke rak favorit"}" aria-pressed="${isSaved}">${isSaved ? "★" : "☆"}</button>
               </div>
             </div>
@@ -964,12 +1370,14 @@
         el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openReaderModal(el.getAttribute("data-open-id"), el); } });
       });
       grid.querySelectorAll("[data-fav-id]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); toggleFavorite(el.getAttribute("data-fav-id")); }));
+      grid.querySelectorAll("[data-borrow-id]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); borrowCollection(el.getAttribute("data-borrow-id"), el); }));
+      grid.querySelectorAll("[data-return-id]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); returnCollection(el.getAttribute("data-return-id")); }));
     }
 
     function toggleFavorite(id) {
       if (favorites.includes(id)) { favorites = favorites.filter((fid) => fid !== id); showToast("Dihapus dari Rak Favorit"); }
       else { favorites.push(id); showToast("Disimpan ke Rak Favorit ★"); }
-      saveFavorites();
+      saveJson(STORAGE_FAVS_KEY, favorites);
       renderCatalog();
     }
 
@@ -978,11 +1386,21 @@
       if (!item) return;
       lastFocusedBeforeModal = triggerEl || document.activeElement;
       const isSaved = favorites.includes(item.id);
+      const loan = findActiveLoan(item.id);
       document.getElementById("readerModalCategory").textContent = `${item.category} • ${item.format || "Arsip"}`;
 
       const glossaryHtml = item.glossary && item.glossary.length > 0
         ? `<div style="margin-top: 18px;"><h3 style="font-size: 0.96rem;">Glosarium Istilah &amp; Kanji</h3><div class="glossary-list">${item.glossary.map((g) => `<div class="glossary-item"><strong>${escapeHtml(g.jp)}</strong><small>${escapeHtml(g.reading)}</small><span style="font-size: 0.82rem; color: var(--ink-muted);">${escapeHtml(g.meaning)}</span></div>`).join("")}</div></div>` : "";
       const externalBtn = item.externalUrl ? `<a class="btn btn-primary" href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener noreferrer">↗ Buka Sumber / PDF</a>` : "";
+
+      let loanControlHtml = "";
+      if (authState.mode === "member") {
+        loanControlHtml = loan
+          ? `<button type="button" class="btn btn-warn" id="modalLoanBtn">📤 Kembalikan (Jatuh tempo ${formatDateID(loan.dueAt)})</button>`
+          : `<button type="button" class="btn btn-primary" id="modalLoanBtn">📥 Pinjam Koleksi (${LOAN_DAYS} Hari)</button>`;
+      } else {
+        loanControlHtml = `<button type="button" class="btn btn-soft" id="modalLoanBtn">🔒 Masuk Google untuk Meminjam</button>`;
+      }
 
       document.getElementById("readerBody").innerHTML = `
         <div class="reader-banner">
@@ -992,7 +1410,8 @@
             <h2 id="readerModalTitle" class="serif-jp" style="font-size: 1.5rem; line-height: 1.25; margin-bottom: 6px;">${escapeHtml(item.title)}</h2>
             <p style="color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 12px;"><strong>${escapeHtml(item.author)}</strong> • Tahun ${escapeHtml(item.year || "-")}</p>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <button type="button" class="btn ${isSaved ? "saved" : ""}" id="modalFavBtn">${isSaved ? "★ Tersimpan di Rak" : "☆ Simpan ke Rak"}</button>
+              ${loanControlHtml}
+              <button type="button" class="btn ${isSaved ? "saved" : ""}" id="modalFavBtn">${isSaved ? "★ Favorit" : "☆ Favorit"}</button>
               <button type="button" class="btn btn-a11y" id="speakReaderBtn">🔊 Bacakan</button>
               <button type="button" class="btn btn-soft" id="stopReaderSpeechBtn">⏹ Stop</button>
               ${externalBtn}
@@ -1006,10 +1425,21 @@
         ${glossaryHtml}
       `;
 
+      document.getElementById("modalLoanBtn").addEventListener("click", (e) => {
+        if (authState.mode !== "member") {
+          closeModal("readerModal");
+          openAuthModal(e.currentTarget);
+          return;
+        }
+        if (findActiveLoan(item.id)) returnCollection(item.id);
+        else borrowCollection(item.id, e.currentTarget);
+        openReaderModal(item.id, lastFocusedBeforeModal);
+      });
+
       document.getElementById("modalFavBtn").addEventListener("click", (e) => {
         toggleFavorite(item.id);
         const nowSaved = favorites.includes(item.id);
-        e.currentTarget.textContent = nowSaved ? "★ Tersimpan di Rak" : "☆ Simpan ke Rak";
+        e.currentTarget.textContent = nowSaved ? "★ Favorit" : "☆ Favorit";
         e.currentTarget.classList.toggle("saved", nowSaved);
       });
       document.getElementById("speakReaderBtn").addEventListener("click", () => {
@@ -1060,7 +1490,9 @@
       }));
     }
 
-    // Chatbot AI Interaktif
+    // ==========================================
+    // CHATBOT AI INTERAKTIF
+    // ==========================================
     const SYNONYM_MAP = {
       sedih: ["psikologi", "sedih", "eksistensial", "dazai", "kokoro", "depresi", "batin"],
       samurai: ["samurai", "pedang", "musashi", "vagabond", "kenjutsu", "ronin", "bushido"],
@@ -1085,14 +1517,29 @@
     function generateAiReply(userText) {
       const lower = userText.toLowerCase().trim();
       if (/^(halo|hai|hi|hello|konnichiwa|ohayo|selamat|p)\b/.test(lower) && lower.split(/\s+/).length <= 4) {
-        return { text: `Konnichiwa! Saya <strong>Kitsune Kurator AI</strong> dari Zamr Library. Tersedia <strong>${collections.length} koleksi</strong> jejepangan siap baca. Tanya rekomendasi buku, arti istilah budaya, atau topik tertentu!`, recs: collections.slice(0, 2) };
+        return { text: `Konnichiwa! Saya <strong>Kitsune Kurator AI</strong>. Anda bisa membaca gratis atau masuk akun Google untuk meminjam hingga ${MAX_ACTIVE_LOANS} koleksi. Ada yang ingin dicari?`, recs: collections.slice(0, 2) };
+      }
+      if (/(cara pinjam|meminjam|kembalikan|pengembalian|member|daftar|login|google)/.test(lower) && !/(sedang saya pinjam|pinjaman saya)/.test(lower)) {
+        return {
+          text: `Untuk <strong>meminjam &amp; mengembalikan koleksi</strong> (durasi ${LOAN_DAYS} hari, maks ${MAX_ACTIVE_LOANS} koleksi):<br>1. Klik tombol <strong>Masuk / Daftar</strong> di pojok kanan atas dan pilih akun Google.<br>2. Klik tombol <strong>📥 Pinjam</strong> pada koleksi.<br>3. Kembalikan kapan saja lewat kartu koleksi atau menu <strong>Kartu Member</strong>.`,
+          recs: []
+        };
+      }
+      if (/(pinjaman saya|sedang saya pinjam|buku yang dipinjam|status pinjam)/.test(lower)) {
+        if (authState.mode !== "member") {
+          return { text: "Anda saat ini berada di <strong>Mode Baca Saja (Tanpa Login)</strong>. Silakan masuk dengan akun Google terlebih dahulu untuk meminjam koleksi.", recs: [] };
+        }
+        const rec = getMemberLoansRecord();
+        if (rec.active.length === 0) return { text: `Halo <strong>${escapeHtml(authState.user.name)}</strong>, Anda belum memiliki pinjaman aktif saat ini (kuota tersedia: ${MAX_ACTIVE_LOANS}).`, recs: [] };
+        const borrowedCols = rec.active.map((l) => collections.find((c) => c.id === l.collectionId)).filter(Boolean);
+        return { text: `Anda sedang meminjam <strong>${rec.active.length}/${MAX_ACTIVE_LOANS} koleksi</strong>. Klik salah satu di bawah untuk membaca atau mengembalikannya:`, recs: borrowedCols };
       }
       if (/(terima kasih|makasih|arigato|thanks)/.test(lower)) {
-        return { text: "Dōitashimashite! Sama-sama. Jika butuh mencari bacaan Jepang atau mengaktifkan pembaca suara, beri tahu saya kapan saja ya.", recs: [] };
+        return { text: "Dōitashimashite! Sama-sama. Senang bisa membantu di Zamr Library.", recs: [] };
       }
       if (/(berapa|jumlah|total|statistik|favorit)/.test(lower)) {
         const favCount = favorites.filter((id) => collections.some((c) => c.id === id)).length;
-        return { text: `Saat ini Zamr Library menyimpan <strong>${collections.length} koleksi</strong> di 5 bidang budaya, dan ada <strong>${favCount} koleksi</strong> di Rak Favorit Anda.`, recs: [] };
+        return { text: `Zamr Library memiliki <strong>${collections.length} koleksi</strong>, <strong>${favCount} favorit</strong>, dan <strong>${getMemberLoansRecord().active.length} pinjaman aktif</strong> Anda.`, recs: [] };
       }
       for (const s of SPOTLIGHTS) {
         if (lower.includes(s.romaji.toLowerCase()) || lower.includes(s.jp)) {
@@ -1129,8 +1576,8 @@
         return { item, score };
       }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 3).map((x) => x.item);
 
-      if (scored.length > 0) return { text: `Saya menemukan <strong>${scored.length} koleksi</strong> yang relevan. Klik salah satu untuk langsung membaca:`, recs: scored };
-      return { text: `Maaf, belum ada kecocokan untuk "<em>${escapeHtml(userText)}</em>". Coba tanyakan topik seperti <strong>Sastra Klasik</strong>, <strong>Samurai</strong>, <strong>Yōkai</strong>, <strong>Wabi-sabi</strong>, atau <strong>Belajar Kanji</strong>.`, recs: [] };
+      if (scored.length > 0) return { text: `Saya menemukan <strong>${scored.length} koleksi</strong> yang relevan. Klik untuk langsung membuka detail atau meminjam:`, recs: scored };
+      return { text: `Maaf, belum ada kecocokan untuk "<em>${escapeHtml(userText)}</em>". Coba tanyakan topik seperti <strong>Cara Pinjam</strong>, <strong>Sastra Klasik</strong>, <strong>Samurai</strong>, <strong>Yōkai</strong>, atau <strong>Wabi-sabi</strong>.`, recs: [] };
     }
 
     function appendChatMessage(role, htmlText, recs = []) {
@@ -1174,8 +1621,7 @@
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) { showToast("Browser Anda tidak mendukung input suara mikrofon."); return; }
       const rec = new SpeechRec();
-      rec.lang = "id-ID";
-      rec.interimResults = false;
+      rec.lang = "id-ID"; rec.interimResults = false;
       showToast("🎙️ Silakan berbicara sekarang...");
       rec.onresult = (event) => onResult(event.results[0][0].transcript);
       rec.onerror = () => showToast("Gagal menangkap suara. Pastikan izin mikrofon aktif.");
@@ -1203,16 +1649,48 @@
         glossary: [],
         externalUrl: document.getElementById("inputUrl").value.trim()
       });
-      saveCollections();
-      activeCategory = "Semua"; activeEra = "all"; showFavsOnly = false;
-      document.getElementById("eraSelect").value = "all";
-      document.getElementById("favFilterBtn").classList.remove("active");
-      renderCategories(); renderCatalog();
+      saveJson(STORAGE_DATA_KEY, collections);
+      resetAllFilters();
       e.target.reset(); closeModal("addModal");
       showToast("Koleksi baru berhasil ditambahkan!");
     }
 
     // Event Bindings
+    document.getElementById("memberActionBtn").addEventListener("click", (e) => {
+      if (authState.mode === "member") openMemberModal(e.currentTarget);
+      else openAuthModal(e.currentTarget);
+    });
+    document.getElementById("bannerActionBtn").addEventListener("click", (e) => {
+      if (authState.mode === "member") openMemberModal(e.currentTarget);
+      else openAuthModal(e.currentTarget);
+    });
+    document.getElementById("closeAuthModalBtn").addEventListener("click", () => {
+      if (!authState.mode) continueAsGuest();
+      else closeModal("authModal");
+    });
+    document.getElementById("authModal").addEventListener("click", (e) => {
+      if (e.target.id === "authModal") {
+        if (!authState.mode) continueAsGuest();
+        else closeModal("authModal");
+      }
+    });
+    document.getElementById("googleSignInTriggerBtn").addEventListener("click", () => {
+      const box = document.getElementById("demoGoogleFormWrap");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+      if (box.style.display === "block") document.getElementById("demoGoogleName").focus();
+    });
+    document.getElementById("demoGoogleForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("demoGoogleName").value.trim();
+      const email = document.getElementById("demoGoogleEmail").value.trim();
+      if (!name || !email) return;
+      completeMemberLogin({ name, email, picture: "" }, "Akun Google (Mode Demo)");
+      e.target.reset();
+    });
+    document.getElementById("continueGuestBtn").addEventListener("click", continueAsGuest);
+    document.getElementById("closeMemberModalBtn").addEventListener("click", () => closeModal("memberModal"));
+    document.getElementById("memberModal").addEventListener("click", (e) => { if (e.target.id === "memberModal") closeModal("memberModal"); });
+
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
       const order = ["washi", "yoru", "contrast"];
       a11yState.theme = order[(order.indexOf(a11yState.theme) + 1) % order.length];
@@ -1232,8 +1710,8 @@
     document.getElementById("reduceMotionToggleBtn").addEventListener("click", () => { a11yState.reduceMotion = !a11yState.reduceMotion; applyA11y(); });
     document.getElementById("readingGuideToggleBtn").addEventListener("click", () => { a11yState.readingGuide = !a11yState.readingGuide; applyA11y(); });
     document.getElementById("highlightLinksToggleBtn").addEventListener("click", () => { a11yState.highlightLinks = !a11yState.highlightLinks; applyA11y(); });
-    document.getElementById("speechRateSelect").addEventListener("change", (e) => { a11yState.speechRate = parseFloat(e.target.value); saveA11y(); });
-    document.getElementById("speakOverviewBtn").addEventListener("click", () => speakText(`Selamat datang di Zamr Library, perpustakaan digital koleksi dan budaya Jepang. Tersedia ${collections.length} koleksi dalam lima kategori budaya.`));
+    document.getElementById("speechRateSelect").addEventListener("change", (e) => { a11yState.speechRate = parseFloat(e.target.value); saveJson(STORAGE_A11Y_KEY, a11yState); });
+    document.getElementById("speakOverviewBtn").addEventListener("click", () => speakText(`Selamat datang di Zamr Library, perpustakaan digital koleksi dan budaya Jepang. Tersedia ${collections.length} koleksi. Anda dapat membaca gratis atau masuk dengan akun Google untuk meminjam buku.`));
     document.getElementById("globalStopSpeechBtn").addEventListener("click", stopSpeech);
     document.getElementById("resetA11yBtn").addEventListener("click", () => { a11yState = defaultA11y(); applyA11y(); showToast("Pengaturan aksesibilitas direset"); });
 
@@ -1264,10 +1742,11 @@
     }));
 
     function resetAllFilters() {
-      activeCategory = "Semua"; activeEra = "all"; searchQuery = ""; searchScope = "all"; showFavsOnly = false;
+      activeCategory = "Semua"; activeEra = "all"; searchQuery = ""; searchScope = "all"; showFavsOnly = false; showLoansOnly = false;
       document.getElementById("searchInput").value = ""; document.getElementById("searchScope").value = "all";
       document.getElementById("eraSelect").value = "all"; document.getElementById("clearSearchBtn").style.display = "none";
       document.getElementById("favFilterBtn").classList.remove("active"); document.getElementById("favFilterBtn").setAttribute("aria-pressed", "false");
+      document.getElementById("loanFilterBtn").classList.remove("active"); document.getElementById("loanFilterBtn").setAttribute("aria-pressed", "false");
       renderCategories(); renderCatalog();
     }
     document.getElementById("clearSearchBtn").addEventListener("click", () => {
@@ -1282,6 +1761,11 @@
     document.getElementById("favFilterBtn").addEventListener("click", (e) => {
       showFavsOnly = !showFavsOnly; e.currentTarget.classList.toggle("active", showFavsOnly);
       e.currentTarget.setAttribute("aria-pressed", String(showFavsOnly)); renderCatalog();
+    });
+    document.getElementById("loanFilterBtn").addEventListener("click", (e) => {
+      if (authState.mode !== "member") { openAuthModal(e.currentTarget); showToast("Masuk dengan Google untuk melihat daftar pinjaman Anda."); return; }
+      showLoansOnly = !showLoansOnly; e.currentTarget.classList.toggle("active", showLoansOnly);
+      e.currentTarget.setAttribute("aria-pressed", String(showLoansOnly)); renderCatalog();
     });
 
     document.getElementById("closeReaderBtn").addEventListener("click", () => closeModal("readerModal"));
@@ -1307,14 +1791,14 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result); if (!Array.isArray(data)) throw new Error();
-          collections = data; saveCollections(); renderCategories(); renderCatalog(); showToast("Koleksi JSON berhasil diimpor!");
+          collections = data; saveJson(STORAGE_DATA_KEY, collections); renderCategories(); renderCatalog(); showToast("Koleksi JSON berhasil diimpor!");
         } catch (err) { alert("File JSON tidak valid."); }
       };
       reader.readAsText(file); e.target.value = "";
     });
     document.getElementById("resetDataBtn").addEventListener("click", () => {
       if (confirm("Kembalikan daftar koleksi ke bawaan awal?")) {
-        collections = structuredClone(DEFAULT_COLLECTIONS); saveCollections(); resetAllFilters(); showToast("Koleksi dikembalikan ke awal");
+        collections = structuredClone(DEFAULT_COLLECTIONS); saveJson(STORAGE_DATA_KEY, collections); resetAllFilters(); showToast("Koleksi dikembalikan ke awal");
       }
     });
 
@@ -1338,13 +1822,30 @@
       const tag = document.activeElement?.tagName;
       const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
       if (e.key === "/" && !inInput) { e.preventDefault(); document.getElementById("searchInput").focus(); }
-      else if (e.key === "Escape") { closeModal("readerModal"); closeModal("addModal"); closeModal("a11yModal"); toggleChatbot(false); document.getElementById("searchSuggestions").classList.remove("open"); }
+      else if (e.key === "Escape") {
+        if (document.getElementById("authModal").classList.contains("open") && !authState.mode) continueAsGuest();
+        else closeModal("authModal");
+        closeModal("memberModal"); closeModal("readerModal"); closeModal("addModal"); closeModal("a11yModal");
+        toggleChatbot(false); document.getElementById("searchSuggestions").classList.remove("open");
+      }
       else if (e.altKey && e.key.toLowerCase() === "a") { e.preventDefault(); lastFocusedBeforeModal = document.activeElement; document.getElementById("a11yModal").classList.add("open"); document.getElementById("closeA11yBtn").focus(); }
       else if (e.altKey && e.key.toLowerCase() === "c") { e.preventDefault(); toggleChatbot(); }
     });
 
-    applyA11y(); readUrlParams(); renderSpotlight(); renderCategories(); renderCatalog(); renderCultureSection();
-    appendChatMessage("bot", "Yōkoso! Selamat datang di <strong>Zamr Library</strong>. Saya <strong>Kitsune Kurator AI</strong>. Tanyakan rekomendasi sastra, manga, istilah Kanji, atau filosofi Jepang—saya siap membantu!");
+    // Inisialisasi
+    applyA11y();
+    readUrlParams();
+    updateMembershipUI();
+    renderSpotlight();
+    renderCategories();
+    renderCatalog();
+    renderCultureSection();
+    appendChatMessage("bot", "Yōkoso! Selamat datang di <strong>Zamr Library</strong>. Anda bisa membaca gratis atau masuk akun Google untuk meminjam koleksi. Ada yang bisa saya bantu?");
+
+    // Tampilkan pilihan Masuk Google / Lanjut Tanpa Login saat kunjungan pertama
+    if (!authState.mode) {
+      setTimeout(() => openAuthModal(document.getElementById("memberActionBtn")), 250);
+    }
   </script>
 </body>
 </html>
